@@ -1,0 +1,20 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  namespace: test
+  name: ghost-pod
+  labels:
+    type: any
+    author: mkbh
+spec:
+  containers:
+    - name: myghost
+      image: ghost
+      env:
+        - name: NODE_ENV
+          value: development
+      ports:
+        - containerPort: 2368
+          hostPort: 8080
+...
